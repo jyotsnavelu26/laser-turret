@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Turret: dry run (no Arduino)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/turret_vision.py",
+      "args": ["--no-serial"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Turret: dry run, USB webcam",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/turret_vision.py",
+      "args": ["--no-serial", "--camera", "1"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Turret: with Arduino",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/turret_vision.py",
+      "args": ["--port", "${input:serialPort}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run tests",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tests/test_detection.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "serialPort",
+      "type": "promptString",
+      "description": "Arduino port (find it with: ls /dev/cu.usbmodem*)",
+      "default": "/dev/cu.usbmodem1101"
+    }
+  ]
+}
