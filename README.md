@@ -43,6 +43,10 @@ laser-turret/
 ├── firmware/
 │   └── turret_firmware/
 │       └── turret_firmware.ino   open this in the Arduino IDE
+├── tools/
+│   ├── download_balloons.py   get labeled black-balloon photos (Open Images)
+│   └── capture_dataset.py     save training photos from your webcam
+├── datasets/               training photos (not in git, created by the tools)
 ├── tests/
 │   └── test_detection.py   checks that run without a camera
 ├── docs/                   the build guide, step by step
@@ -56,6 +60,7 @@ laser-turret/
 3. [Firmware and wiring](docs/03-firmware-and-wiring.md)
 4. [Safety](docs/04-safety.md)
 5. [Troubleshooting](docs/05-troubleshooting.md)
+6. [Training a black-balloon model (YOLOv8)](docs/06-training-a-model.md)
 
 ## Keeping it organized
 

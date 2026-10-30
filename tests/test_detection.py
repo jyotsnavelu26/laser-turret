@@ -28,7 +28,12 @@ def wall(bgr):
 
 def balloon(f, c=(380, 220), ax=(85, 105), gray=False, glare=True):
     base = 140 if gray else 35
-    cv2.ellipse(f, c, ax, 0, 0, 360, (base, base, base + 5), -1)
+    if gray:   # glossy black under bright light: mostly gray, darker shadow rim
+        cv2.ellipse(f, c, ax, 0, 0, 360, (85, 85, 88), -1)
+        cv2.ellipse(f, (c[0] - 6, c[1] - 8), (ax[0] - 14, ax[1] - 16), 0, 0, 360,
+                    (base, base, base + 5), -1)
+    else:
+        cv2.ellipse(f, c, ax, 0, 0, 360, (base, base, base + 5), -1)
     if glare:   # shiny streak, partly at the edge
         cv2.ellipse(f, (c[0] + 40, c[1] - 50), (35, 18), -30, 0, 360, (235, 235, 235), -1)
         cv2.circle(f, (c[0] - 30, c[1] - 20), 12, (250, 250, 250), -1)
@@ -74,6 +79,16 @@ check("hand on balloon -> blocked and counts as a person",
 
 for name, color in [("beige", BEIGE), ("light-gray", (175, 175, 178)), ("white", (235, 235, 238))]:
     check(f"empty {name} wall -> no target", run(wall(color))["target"] is None)
+
+blinds = wall((200, 200, 203))
+for x in range(0, 640, 40):   # white vertical blinds with soft gray shading
+    for dx in range(40):
+        shade = int(160 + 45 * abs(dx - 20) / 20)
+        blinds[:, x + dx] = (shade, shade, shade + 2)
+check("white blinds -> no target", run(blinds)["target"] is None)
+r = run(balloon(blinds.copy(), c=(320, 220)))
+check("balloon in front of white blinds -> found",
+      r["target"] is not None and abs(r["target"]["center"][0] - 320) < 20)
 
 # ---- countdown ----
 centered = balloon(wall(BEIGE), c=(320, 240))

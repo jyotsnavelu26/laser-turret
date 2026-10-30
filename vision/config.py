@@ -14,7 +14,12 @@ DARK_V_MAX = 60           # truly black: brightness (0-255) at or below this
 NEUTRAL_S_MAX = 30        # "colorless": saturation at or below this (0-255)
                           #   beige wall / curtains picked up -> lower it (try 20)
                           #   shiny balloon missed           -> raise it (try 40)
-GLOSS_V_MAX = 200         # colorless pixels brighter than this are ignored (white walls)
+GLOSS_V_MAX = 180         # colorless pixels brighter than this are ignored (white walls)
+CORE_DARK_V = 125         # the darkest 10% of a target must be at or below this.
+                          #   Real black objects always have dark parts (shadow side,
+                          #   rim); white blinds / gray walls don't.
+                          #   white things still circled -> lower it (try 100)
+                          #   shiny balloon missed       -> raise it (try 140)
 GLARE_CLOSE_PX = 15       # bridge shiny streaks this wide; raise if glare splits the object
 SPLIT_PX = 15             # cut links thinner than ~2x this (balloon touching a gray shirt)
 MIN_AREA = 2500           # smallest blob (pixels); raise to ignore specks

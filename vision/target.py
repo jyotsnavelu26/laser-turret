@@ -74,6 +74,14 @@ def find_target(hsv, vmax, exclude_boxes, last_pos):
         if min(a1, a2) <= 0 or max(a1, a2) / min(a1, a2) > cfg.MAX_ASPECT:
             continue
 
+        # Must have a truly dark core, so pale gray things (blinds, walls,
+        # a light shirt) are rejected even if they're colorless and round.
+        blob = np.zeros((h, w), np.uint8)
+        cv2.drawContours(blob, [c], -1, 255, cv2.FILLED)
+        dark10 = float(np.percentile(hsv[:, :, 2][blob > 0], 10))
+        if dark10 > cfg.CORE_DARK_V:
+            continue
+
         score = area * circ * solidity
         bx, by, bw, bh = cv2.boundingRect(c)
         if bx <= 2 or by <= 2 or bx + bw >= w - 2 or by + bh >= h - 2:
@@ -84,5 +92,6 @@ def find_target(hsv, vmax, exclude_boxes, last_pos):
         if score > best_score:
             best_score = score
             best = {"center": (int(ex), int(ey)), "ellipse": ellipse,
-                    "area": area, "circ": circ, "solidity": solidity}
+                    "area": area, "circ": circ, "solidity": solidity,
+                    "dark10": dark10}
     return best, mask
