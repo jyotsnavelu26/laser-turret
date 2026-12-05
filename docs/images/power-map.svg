@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 985" width="1240" height="985" font-family="Helvetica, Arial, sans-serif" font-size="13" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1240" height="985" fill="#ffffff"/>
+<text x="30" y="38" text-anchor="start" font-size="22" fill="#222" font-weight="bold">Power map: servo turret with Nano 33 BLE Sense Rev2</text>
+<text x="30" y="60" text-anchor="start" font-size="13" fill="#555">One wall adapter (12 V) powers the laser directly and the servos through a 5 V converter. The Mac's USB powers the Nano. One shared ground.</text>
+<rect x="30" y="90" width="150" height="70" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="105.0" y="123.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">Wall adapter</text>
+<text x="105.0" y="140.0" text-anchor="middle" font-size="12" fill="#555">12 V, 3 A</text>
+<rect x="215" y="100" width="110" height="50" rx="8" fill="#f4f4f4" stroke="#555" stroke-width="2"/>
+<text x="270.0" y="123.0" text-anchor="middle" font-weight="bold" font-size="13" fill="#222">DC jack</text>
+<text x="270.0" y="140.0" text-anchor="middle" font-size="12" fill="#555">adapter</text>
+<polyline points="180,125 215,125" fill="none" stroke="#555" stroke-width="4"/>
+<rect x="640" y="195" width="130" height="66" rx="8" fill="#fff3e0" stroke="#c0392b" stroke-width="2"/>
+<text x="705.0" y="226.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">Key switch</text>
+<text x="705.0" y="243.0" text-anchor="middle" font-size="12" fill="#555">laser power</text>
+<rect x="830" y="185" width="140" height="86" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="900.0" y="219.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">Switch board</text>
+<text x="900.0" y="236.0" text-anchor="middle" font-size="12" fill="#555">MOSFET,</text>
+<text x="900.0" y="253.0" text-anchor="middle" font-size="12" fill="#555">3.3 V signal OK</text>
+<rect x="1040" y="185" width="150" height="86" rx="8" fill="#ffecec" stroke="#a33" stroke-width="2"/>
+<text x="1115.0" y="219.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">Laser</text>
+<text x="1115.0" y="236.0" text-anchor="middle" font-size="12" fill="#555">200 mW, 12 V</text>
+<text x="1115.0" y="253.0" text-anchor="middle" font-size="12" fill="#555">2 wires</text>
+<polyline points="970,210 1040,210" fill="none" stroke="#d62828" stroke-width="3"/>
+<text x="978" y="204" text-anchor="start" font-size="11" fill="#d62828">OUT+</text>
+<polyline points="970,250 1040,250" fill="none" stroke="#222" stroke-width="3"/>
+<text x="978" y="266" text-anchor="start" font-size="11" fill="#222">OUT−</text>
+<polyline points="770,228 830,228" fill="none" stroke="#d62828" stroke-width="3"/>
+<text x="780" y="222" text-anchor="start" font-size="11" fill="#d62828">DC+</text>
+<rect x="150" y="300" width="850" height="300" rx="10" fill="#f7f5ee" stroke="#bbb" stroke-width="2"/>
+<text x="160" y="594" text-anchor="start" font-size="11" fill="#999">breadboard</text>
+<line x1="170" y1="448" x2="980" y2="448" stroke="#ddd" stroke-width="10"/>
+<line x1="170" y1="318" x2="980" y2="318" stroke="#d62828" stroke-width="5"/>
+<line x1="170" y1="338" x2="980" y2="338" stroke="#222" stroke-width="5"/>
+<line x1="170" y1="558" x2="980" y2="558" stroke="#222" stroke-width="5"/>
+<line x1="170" y1="578" x2="980" y2="578" stroke="#c2185b" stroke-width="5"/>
+<path d="M975,338 V558" fill="none" stroke="#222" stroke-width="3"/>
+<circle cx="975" cy="338" r="4" fill="#222"/>
+<circle cx="975" cy="558" r="4" fill="#222"/>
+<text x="969" y="430" text-anchor="end" font-size="10" fill="#222">join</text>
+<path d="M240,150 V318" fill="none" stroke="#d62828" stroke-width="3"/>
+<circle cx="240" cy="318" r="4" fill="#d62828"/>
+<text x="246" y="200" text-anchor="start" font-size="11" fill="#d62828">+12 V</text>
+<path d="M300,150 V310 A8,8 0 0 1 300,326 V338" fill="none" stroke="#222" stroke-width="3"/>
+<circle cx="300" cy="338" r="4" fill="#222"/>
+<text x="306" y="200" text-anchor="start" font-size="11" fill="#222">−</text>
+<rect x="1030" y="395" width="160" height="110" rx="8" fill="#fce4ec" stroke="#c2185b" stroke-width="2"/>
+<text x="1110.0" y="434.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">5 V converter</text>
+<text x="1110.0" y="451.0" text-anchor="middle" font-size="12" fill="#555">(buck, 5 A)</text>
+<text x="1110.0" y="468.0" text-anchor="middle" font-size="12" fill="#555">set to 5.0 V</text>
+<text x="1110.0" y="485.0" text-anchor="middle" font-size="12" fill="#555">before servos</text>
+<polyline points="980,318 1160,318 1160,395" fill="none" stroke="#d62828" stroke-width="3"/>
+<text x="1166" y="360" text-anchor="start" font-size="11" fill="#d62828">IN+</text>
+<polyline points="980,338 1060,338 1060,395" fill="none" stroke="#222" stroke-width="3"/>
+<text x="1066" y="380" text-anchor="start" font-size="11" fill="#222">IN−</text>
+<polyline points="1060,505 1060,558 980,558" fill="none" stroke="#222" stroke-width="3"/>
+<text x="1066" y="530" text-anchor="start" font-size="11" fill="#222">OUT−</text>
+<polyline points="1160,505 1160,578 980,578" fill="none" stroke="#c2185b" stroke-width="3"/>
+<text x="1166" y="540" text-anchor="start" font-size="11" fill="#c2185b">OUT+</text>
+<rect x="210" y="375" width="230" height="130" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="325.0" y="438.0" text-anchor="middle" font-weight="bold" font-size="13" fill="#222">Nano 33 BLE Sense Rev2</text>
+<text x="325.0" y="455.0" text-anchor="middle" font-size="12" fill="#555">3.3 V logic, not 5 V tolerant</text>
+<text x="216" y="392" text-anchor="start" font-size="11" fill="#e67e22" font-weight="bold">3V3</text>
+<text x="254" y="392" text-anchor="start" font-size="11" fill="#222" font-weight="bold">GND</text>
+<path d="M266,375 V338" fill="none" stroke="#222" stroke-width="3"/>
+<circle cx="266" cy="338" r="4" fill="#222"/>
+<text x="436" y="468" text-anchor="end" font-size="10" fill="#1565c0" font-weight="bold">D9</text>
+<polyline points="440,464 494,464" fill="none" stroke="#5e35b1" stroke-width="2"/>
+<text x="436" y="480" text-anchor="end" font-size="10" fill="#1565c0" font-weight="bold">D10</text>
+<polyline points="440,476 482,476" fill="none" stroke="#5e35b1" stroke-width="2"/>
+<text x="436" y="492" text-anchor="end" font-size="10" fill="#1565c0" font-weight="bold">D7</text>
+<polyline points="440,488 470,488" fill="none" stroke="#2e7d32" stroke-width="3"/>
+<text x="436" y="504" text-anchor="end" font-size="10" fill="#1565c0" font-weight="bold">D6</text>
+<polyline points="440,500 458,500" fill="none" stroke="#b8860b" stroke-width="2"/>
+<rect x="20" y="650" width="150" height="60" rx="8" fill="#f1f1f1" stroke="#777" stroke-width="2"/>
+<text x="95.0" y="678.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">Mac</text>
+<text x="95.0" y="695.0" text-anchor="middle" font-size="12" fill="#555">USB: power + data</text>
+<polyline points="170,680 196,680 196,440 210,440" fill="none" stroke="#777" stroke-width="4"/>
+<rect x="520" y="655" width="140" height="70" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="590.0" y="688.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">Pan servo</text>
+<text x="590.0" y="705.0" text-anchor="middle" font-size="12" fill="#555">red · brown · signal</text>
+<rect x="720" y="655" width="140" height="70" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="790.0" y="688.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">Tilt servo</text>
+<text x="790.0" y="705.0" text-anchor="middle" font-size="12" fill="#555">red · brown · signal</text>
+<path d="M550,655 V578" fill="none" stroke="#c2185b" stroke-width="3"/>
+<circle cx="550" cy="578" r="4" fill="#c2185b"/>
+<path d="M590,655 V586 A8,8 0 0 0 590,570 V558" fill="none" stroke="#222" stroke-width="3"/>
+<circle cx="590" cy="558" r="4" fill="#222"/>
+<path d="M750,655 V578" fill="none" stroke="#c2185b" stroke-width="3"/>
+<circle cx="750" cy="578" r="4" fill="#c2185b"/>
+<path d="M790,655 V586 A8,8 0 0 0 790,570 V558" fill="none" stroke="#222" stroke-width="3"/>
+<circle cx="790" cy="558" r="4" fill="#222"/>
+<text x="556" y="640" text-anchor="start" font-size="10" fill="#c2185b">red</text>
+<text x="596" y="640" text-anchor="start" font-size="10" fill="#222">brown</text>
+<path d="M494,464 V550 A8,8 0 0 1 494,566 V570 A8,8 0 0 1 494,586 V740" fill="none" stroke="#5e35b1" stroke-width="2"/>
+<polyline points="494,740 640,740 640,725" fill="none" stroke="#5e35b1" stroke-width="2"/>
+<path d="M482,476 V550 A8,8 0 0 1 482,566 V570 A8,8 0 0 1 482,586 V748" fill="none" stroke="#5e35b1" stroke-width="2"/>
+<polyline points="482,748 840,748 840,725" fill="none" stroke="#5e35b1" stroke-width="2"/>
+<text x="646" y="736" text-anchor="start" font-size="10" fill="#5e35b1">D9 → pan signal</text>
+<text x="846" y="744" text-anchor="start" font-size="10" fill="#5e35b1">D10 → tilt signal</text>
+<rect x="676" y="561" width="30" height="14" rx="3" fill="#1e88e5" stroke="#0d47a1"/>
+<text x="691" y="552" text-anchor="middle" font-size="10" fill="#0d47a1">470–1000 µF</text>
+<path d="M705,318 V261" fill="none" stroke="#d62828" stroke-width="3"/>
+<circle cx="705" cy="318" r="4" fill="#d62828"/>
+<text x="711" y="290" text-anchor="start" font-size="11" fill="#d62828">12 V</text>
+<path d="M900,271 V310 A8,8 0 0 1 900,326 V338" fill="none" stroke="#222" stroke-width="3"/>
+<circle cx="900" cy="338" r="4" fill="#222"/>
+<text x="906" y="290" text-anchor="start" font-size="11" fill="#222">DC−</text>
+<path d="M470,488 V550 A8,8 0 0 1 470,566 V570 A8,8 0 0 1 470,586 V760" fill="none" stroke="#2e7d32" stroke-width="3"/>
+<polyline points="470,760 1010,760" fill="none" stroke="#2e7d32" stroke-width="3"/>
+<path d="M1010,760 V586 A8,8 0 0 0 1010,570 V566 A8,8 0 0 0 1010,550 V346 A8,8 0 0 0 1010,330 V326 A8,8 0 0 0 1010,310 V258 A8,8 0 0 0 1010,242 V218 A8,8 0 0 0 1010,202 V160" fill="none" stroke="#2e7d32" stroke-width="3"/>
+<polyline points="1010,160 940,160 940,185" fill="none" stroke="#2e7d32" stroke-width="3"/>
+<text x="840" y="154" text-anchor="start" font-size="11" fill="#2e7d32">D7 → switch board signal (laser on/off)</text>
+<path d="M960,760 V731" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<rect x="949" y="687" width="22" height="44" rx="4" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
+<text x="944" y="714" text-anchor="end" font-size="11" fill="#222">10kΩ</text>
+<path d="M960,687 V586 A8,8 0 0 0 960,570 V558" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="960" cy="558" r="4" fill="#222"/>
+<circle cx="960" cy="760" r="4" fill="#2e7d32"/>
+<text x="944" y="728" text-anchor="end" font-size="10" fill="#8e44ad">pull-down</text>
+<rect x="1040" y="640" width="150" height="66" rx="8" fill="#fffde7" stroke="#f9a825" stroke-width="2"/>
+<text x="1115.0" y="671.0" text-anchor="middle" font-weight="bold" font-size="14" fill="#222">Buzzer module</text>
+<text x="1115.0" y="688.0" text-anchor="middle" font-size="12" fill="#555">VCC 3.3 V from Nano</text>
+<path d="M216,375 V355 H160 V820 H1160 V706" fill="none" stroke="#e67e22" stroke-width="2"/>
+<text x="600" y="816" text-anchor="start" font-size="10" fill="#e67e22">Nano 3V3 → buzzer VCC</text>
+<path d="M1050,640 V586 A8,8 0 0 0 1050,570 V558" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="1050" cy="558" r="4" fill="#222"/>
+<text x="1056" y="625" text-anchor="start" font-size="10" fill="#222">GND</text>
+<path d="M458,500 V550 A8,8 0 0 1 458,566 V570 A8,8 0 0 1 458,586 V790" fill="none" stroke="#b8860b" stroke-width="2"/>
+<polyline points="458,790 1115,790 1115,706" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="1080" y="784" text-anchor="end" font-size="10" fill="#b8860b">D6 → I/O</text>
+<text x="166" y="322" text-anchor="end" font-size="10" fill="#d62828" font-weight="bold">12 V</text>
+<text x="166" y="342" text-anchor="end" font-size="10" fill="#222" font-weight="bold">GND</text>
+<text x="166" y="562" text-anchor="end" font-size="10" fill="#222" font-weight="bold">GND</text>
+<text x="166" y="582" text-anchor="end" font-size="10" fill="#c2185b" font-weight="bold">5 V</text>
+<rect x="30" y="840" width="1180" height="132" rx="8" fill="#fafafa" stroke="#ddd"/>
+<text x="48" y="862" text-anchor="start" font-size="13" fill="#222" font-weight="bold">Wire colors</text>
+<line x1="48" y1="880" x2="78" y2="880" stroke="#d62828" stroke-width="5"/>
+<text x="86" y="884" text-anchor="start" font-size="12" fill="#222">12 V: laser (through key switch) and the 5 V converter's input</text>
+<line x1="48" y1="898" x2="78" y2="898" stroke="#c2185b" stroke-width="5"/>
+<text x="86" y="902" text-anchor="start" font-size="12" fill="#222">5 V from the converter: servo red wires only</text>
+<line x1="48" y1="916" x2="78" y2="916" stroke="#222" stroke-width="5"/>
+<text x="86" y="920" text-anchor="start" font-size="12" fill="#222">ground: shared by everything; both GND rails joined</text>
+<line x1="48" y1="934" x2="78" y2="934" stroke="#e67e22" stroke-width="5"/>
+<text x="86" y="938" text-anchor="start" font-size="12" fill="#222">3.3 V from the Nano: buzzer only (keeps 5 V off the Nano's pins)</text>
+<text x="560" y="862" text-anchor="start" font-size="13" fill="#c0392b" font-weight="bold">Rules</text>
+<text x="560" y="884" text-anchor="start" font-size="12" fill="#222">1. Set the converter to 5.0 V with a multimeter BEFORE plugging in servos (it can output up to 36 V).</text>
+<text x="560" y="902" text-anchor="start" font-size="12" fill="#222">2. 12 V and 5 V must never touch the Nano's pins. The Nano runs only from the Mac's USB.</text>
+<text x="560" y="920" text-anchor="start" font-size="12" fill="#222">3. Servo signal wires go to D9/D10; they carry no power.</text>
+<text x="560" y="938" text-anchor="start" font-size="12" fill="#222">4. Plug in USB first, 12 V last. Key switch off unless testing, goggles on.</text>
+<text x="560" y="956" text-anchor="start" font-size="12" fill="#222">5. The 10 kΩ pull-down holds the laser off while the Nano starts up or is unplugged.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4NmRmMDc2Zi1iMzI2LTQxMTQtYmY3ZC04NGU3OTAwY2FkMjUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJa0vZZzqvjVnspLz6tSzY4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4ODQyMjFhMy03Y2ZkLTQzNTYtOGRjYi01YmIwMmJjMTRkMDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoMIJ3e+4ih3nytHO6MlxILgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVSuzbFeft2yW7mf64WRmP4gJoIGyGTjC9OjvrAjSkHekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDzOFghzHNeLlzPdo2aovc4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFLW//FBTI9Mo5M1Axl/+4Y1oK/hu0P+vpQZ6HUHCMcTZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTdzZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg2ZGYwNzZmLWIzMjYtNDExNC1iZjdkLTg0ZTc5MDBjYWQyNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM1NDRmMGNkLWUyY2UtNDE5Ni04ZWUzLWI5MjU0MjVjZGY4ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBVK7NsV5+3bJbuZ/rhZGY/iAmggbIZOML06O+sCNKQd6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwjlzVu3jdxNDOd3B07V9L3dGRMdVUxMVCac+czX0fMyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggMv4J5hvvJ7mZ31fQoaNSbWnSbR7vv9uQUEM5PBLX9M90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFN3SNruazz3OaPkY4HPiePh3XU7qZLm16zpbpAgci5PS4t9Fs4hKbh95PbmyAMXRM4FdtT0jVsYocilE5ue2Cw=</c2pa:manifest></metadata></svg>

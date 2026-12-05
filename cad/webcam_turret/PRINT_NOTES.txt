@@ -1,0 +1,22 @@
+LASER TURRET (webcam version) - 3D print submission notes
+=========================================================
+
+Units: millimetres (mm). Every file is already in its print orientation.
+Material: PLA, any colour. Layer height 0.2 mm unless noted. 3 walls / perimeters.
+No supports needed on any part.
+
+Part (file)                     Qty  Size X x Y x Z (mm)        Infill        Orientation
+base.stl                        1    110.0 x  110.0 x  33.4   20%           As exported: upside down, flat top face on the bed
+pan_yoke.stl                    1    173.2 x   64.0 x  77.1   25%           As exported: round disc on the bed, arms up
+tilt_head.stl                   1    142.0 x   64.0 x  44.0   25%           As exported: standing on its long back edge, laser hole pointing up
+tilt_pin.stl                    1     13.9 x   11.0 x   7.9   100% (solid)  As exported: lying on its flat side
+tripod_thumbscrew.stl           1     21.7 x   21.7 x  17.5   100% (solid)  As exported: knob on the bed, thread straight up
+
+Special requests:
+ - tripod_thumbscrew: please print at 0.12-0.16 mm layer height (it has a 1/4"-20 camera thread).
+ - tilt_pin and tripod_thumbscrew are small; print them solid (100% infill).
+
+Largest part: pan_yoke, 173 x 64 x 77 mm (fits a 180 x 180 mm bed or larger).
+Estimated filament: about 170 g PLA in total.
+
+STEP copies of every part (same orientation) are in step/ for checking dimensions.

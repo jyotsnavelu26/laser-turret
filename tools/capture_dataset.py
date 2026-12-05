@@ -39,7 +39,8 @@ def main():
     if not cap.isOpened():
         raise SystemExit("Could not open camera. Try --camera 1, and check camera permission.")
 
-    auto, last, count = False, 0.0, len(os.listdir(args.out))
+    auto, last = False, 0.0
+    count = len([f for f in os.listdir(args.out) if f.endswith(".jpg")])   # photos already there
     try:
         while True:
             ok, frame = cap.read()

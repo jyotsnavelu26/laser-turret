@@ -1,7 +1,13 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
+
+# macOS
 .DS_Store
+
+# Training data and model files: big, and re-created by tools/ (see docs/06)
 datasets/
 runs/
 *.pt
+*.onnx

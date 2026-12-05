@@ -33,6 +33,35 @@ Camera, then quit the app with Cmd+Q and reopen. If it isn't listed: `tccutil re
 **Balloon not detected / wrong thing circled**
 See the tuning table in [Phase 1](02-phase1-camera-detection.md#tuning). Press `m` to see the mask.
 
+**"HUMAN TOO CLOSE" or "PERSON IN VIEW" with nobody there**
+A red box drawn around the balloon itself means the people detector mistook it for a
+head and shoulders; this happens, and the trained model in [step 6](06-training-a-model.md)
+replaces that detector. No red box: something skin-colored (wood, cardboard, a beige
+wall edge) is next to the balloon. Move the balloon in front of a plain white or gray
+background, or lower `KEEP_OUT_SCALE` in `vision/config.py`.
+
+**"TOO DARK - LASER OFF"**
+The `scene` number at the bottom of the window is under 50. Turn on a light. Tracking
+still works; only firing is blocked.
+
+**Turret turns or tilts away from the balloon**
+Do the direction check in [Firmware and wiring](03-firmware-and-wiring.md) and set
+`PAN_REVERSED` / `TILT_REVERSED` in the firmware.
+
+**A servo buzzes or hums at the end of its travel**
+It is pushing against its end stop. In the firmware, move `SERVO_MIN_US` up or
+`SERVO_MAX_US` down by 50 and upload again.
+
+**The wrong camera opens (the Mac's own camera)**
+`python turret_vision.py --list-cameras`, then set `CAMERA_INDEX` in `vision/config.py`.
+
+**"AIMED TOO LOW - LASER OFF"**
+The head points more than 20° down, where the laser could hit the turret's base or the
+table. Raise the balloon.
+
+**The printed tripod thumbscrew won't catch in the webcam**
+Use a metal 1/4"-20 x 1/2" bolt or thumbscrew instead.
+
 **Git: "Author identity unknown"**
 Set your name and email (see Setup).
 

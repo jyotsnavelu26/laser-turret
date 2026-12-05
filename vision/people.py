@@ -12,16 +12,45 @@ def skin_mask(bgr):
     return cv2.morphologyEx(m, cv2.MORPH_OPEN, k)
 
 
-def skin_fraction(skin, ellipse):
-    """Fraction of the target's area covered by skin (a hand)."""
+def _ellipse_region(shape, ellipse, scale):
+    """True inside the ellipse, grown or shrunk by scale."""
     (cx, cy), (a1, a2), ang = ellipse
-    m = np.zeros(skin.shape, np.uint8)
-    cv2.ellipse(m, ((cx, cy), (a1 * 0.9, a2 * 0.9), ang), 255, -1)
-    region = m > 0
+    m = np.zeros(shape, np.uint8)
+    cv2.ellipse(m, ((cx, cy), (a1 * scale, a2 * scale), ang), 255, -1)
+    return m > 0
+
+
+def _fraction(skin, region):
     n = int(region.sum())
     if n == 0:
         return 0.0
     return float((skin[region] > 0).sum()) / n
+
+
+def skin_fraction(skin, ellipse):
+    """Fraction of the target's area covered by skin (a hand on it)."""
+    return _fraction(skin, _ellipse_region(skin.shape, ellipse, 0.9))
+
+
+def skin_near_fraction(skin, ellipse, zone_scale):
+    """Fraction of the ring just around the target covered by skin
+    (a hand holding the knot or string)."""
+    ring = (_ellipse_region(skin.shape, ellipse, zone_scale)
+            & ~_ellipse_region(skin.shape, ellipse, 1.1))
+    return _fraction(skin, ring)
+
+
+def keep_out_box(ellipse, zone_scale):
+    """Square (x, y, w, h) around the target's keep-out zone."""
+    (cx, cy), (a1, a2), _ = ellipse
+    r = zone_scale * max(a1, a2) / 2
+    return (cx - r, cy - r, 2 * r, 2 * r)
+
+
+def boxes_overlap(a, b):
+    """True if two (x, y, w, h) boxes overlap."""
+    return (a[0] < b[0] + b[2] and b[0] < a[0] + a[2]
+            and a[1] < b[1] + b[3] and b[1] < a[1] + a[3])
 
 
 def hair_box(box, fw, fh):

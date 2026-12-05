@@ -17,6 +17,7 @@ from vision import hud  # noqa: E402
 from vision.tracker import Tracker  # noqa: E402
 
 BEIGE = (150, 175, 205)
+WHITE = (235, 235, 238)
 rng = np.random.default_rng(0)
 
 
@@ -47,8 +48,16 @@ def fingers(f, x=330, y=260):
     return f
 
 
-def run(frame, steps=3):
+def dim(f, k):
+    """The same picture in a dim room: k = fraction of normal brightness, plus camera noise."""
+    return np.clip(f.astype(np.float32) * k + rng.normal(0, 5, f.shape), 0, 255).astype(np.uint8)
+
+
+def run(frame, steps=3, people=None):
+    """Run a few frames. people = pretend the person detector saw these boxes."""
     t = Tracker()
+    if people is not None:
+        t.people_det.detect = lambda _frame: people
     for i in range(steps):
         r = t.step(frame.copy(), now=i * 0.1)
     return r
@@ -74,10 +83,10 @@ r = run(balloon(wall(BEIGE), gray=True))
 check("shiny balloon that looks gray on camera is found", r["target"] is not None)
 
 r = run(fingers(balloon(wall(BEIGE))))
-check("hand on balloon -> blocked and counts as a person",
-      r["hand"] and r["person_in_view"] and not r["ready"])
+check("hand on balloon -> human too close, counts as a person, blocked",
+      r["too_close"] and r["person_in_view"] and not r["ready"])
 
-for name, color in [("beige", BEIGE), ("light-gray", (175, 175, 178)), ("white", (235, 235, 238))]:
+for name, color in [("beige", BEIGE), ("light-gray", (175, 175, 178)), ("white", WHITE)]:
     check(f"empty {name} wall -> no target", run(wall(color))["target"] is None)
 
 blinds = wall((200, 200, 203))
@@ -89,6 +98,41 @@ check("white blinds -> no target", run(blinds)["target"] is None)
 r = run(balloon(blinds.copy(), c=(320, 220)))
 check("balloon in front of white blinds -> found",
       r["target"] is not None and abs(r["target"]["center"][0] - 320) < 20)
+
+r = run(balloon(wall((175, 175, 178)), c=(320, 220)))
+check("balloon in front of a light-gray wall -> found",
+      r["target"] is not None and abs(r["target"]["center"][0] - 320) < 20)
+
+# ---- dim light ----
+for pct in (60, 30):
+    r = run(dim(balloon(wall(WHITE), c=(320, 220)), pct / 100))
+    check(f"room at {pct}% brightness -> balloon still found, not too dark",
+          r["target"] is not None and abs(r["target"]["center"][0] - 320) < 20 and not r["too_dark"])
+    check(f"room at {pct}% brightness, empty white wall -> no target",
+          run(dim(wall(WHITE), pct / 100))["target"] is None)
+r = run(dim(balloon(wall(BEIGE), c=(320, 220)), 0.3))
+check("dim beige room -> balloon still found", r["target"] is not None)
+
+very_dark = dim(balloon(wall(WHITE), c=(320, 240)), 0.12)
+t = Tracker()
+t.armed = True
+results = [t.step(very_dark.copy(), now=i * 0.1) for i in range(40)]
+check("almost no light -> TOO DARK, countdown never starts, laser stays off",
+      all(r["too_dark"] and not r["ready"] and not r["laser_on"] for r in results))
+
+# ---- human too close ----
+holding = balloon(wall(WHITE), c=(320, 220))
+for i in range(4):   # fingers just under the balloon, holding the knot (not on the balloon)
+    cv2.rectangle(holding, (280 + i * 22, 330), (298 + i * 22, 410), (120, 160, 215), -1)
+r = run(holding)
+check("hand holding the knot (next to, not on, the balloon) -> human too close, blocked",
+      r["too_close"] and r["person_in_view"] and not r["ready"])
+
+r = run(balloon(wall(WHITE), c=(320, 220)), people=[("upper body", 380, 120, 150, 300)])
+check("person right next to the balloon -> human too close", r["too_close"] and not r["ready"])
+r = run(balloon(wall(WHITE), c=(200, 220), ax=(40, 50)), people=[("body", 500, 100, 120, 350)])
+check("person in view but far from the balloon -> person in view, not 'too close'",
+      r["person_in_view"] and not r["too_close"] and not r["ready"])
 
 # ---- countdown ----
 centered = balloon(wall(BEIGE), c=(320, 240))
@@ -122,6 +166,52 @@ r = t.step(img, now=5.0)
 hud.draw(img, t, r)
 check("overlay draws", img.shape == centered.shape)
 check("circle is green when ready", r["ready"])
+img = holding.copy()
+t3 = Tracker()
+hud.draw(img, t3, t3.step(img.copy(), now=0.0))
+img = very_dark.copy()
+hud.draw(img, t3, t3.step(img.copy(), now=0.1))
+check("overlay draws the 'too close' and 'too dark' warnings", img.shape == very_dark.shape)
+
+# ---- full range, searching, aim limits ----
+from vision import config as cfg  # noqa: E402
+
+t = Tracker()
+f_up = balloon(wall(BEIGE), c=(320, 120), ax=(60, 75))
+t.step(f_up.copy(), now=0.0)
+r = t.step(f_up.copy(), now=0.1)
+check("balloon above the aim point -> tilt goes up (higher number)", t.tilt > 90)
+t = Tracker()
+f_right = balloon(wall(BEIGE), c=(480, 240), ax=(60, 75))
+t.step(f_right.copy(), now=0.0)
+t.step(f_right.copy(), now=0.1)
+check("balloon right of the aim point -> pan turns right (lower number)", t.pan < 90)
+
+empty = wall(BEIGE)
+t = Tracker()
+pans, tilts, lasers = [], [], []
+t.armed = True
+for i in range(400):                      # 40 s with nothing in view
+    r = t.step(empty.copy(), now=i * 0.1)
+    pans.append(t.pan)
+    tilts.append(t.tilt)
+    lasers.append(r["laser_on"])
+check("no balloon -> searching sweeps left and right",
+      r["searching"] and min(pans) <= cfg.SEARCH_PAN[0] + 1 and max(pans) >= cfg.SEARCH_PAN[1] - 1)
+check("searching visits more than one tilt row", max(tilts) - min(tilts) >= 10)
+check("laser never on while searching", not any(lasers))
+t.search = False
+p0 = t.pan
+t.step(empty.copy(), now=40.1)
+check("searching switched off -> turret holds still", t.pan == p0)
+
+t = Tracker()
+t.armed = True
+t.tilt = cfg.FIRE_TILT_MIN - 10            # aimed down at the table
+seen = [t.step(centered.copy(), now=i * 0.1) for i in range(40)]
+check("aimed too low -> laser stays off even when locked and ready",
+      not any(r["laser_on"] for r in seen) and seen[-1]["aim_too_low"])
+check("angle limits are the full 0-180", (cfg.PAN_MIN, cfg.PAN_MAX, cfg.TILT_MIN, cfg.TILT_MAX) == (0, 180, 0, 180))
 
 print()
 print("ALL PASSED" if not failures else f"{len(failures)} FAILED: {failures}")

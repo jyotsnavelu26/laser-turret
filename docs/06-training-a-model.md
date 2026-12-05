@@ -4,33 +4,52 @@ The color-and-shape detector (Phase 1) struggles with small, far-away balloons,
 glossy shine, and dark blankets. A trained model learns what a black balloon
 actually looks like. This is the same approach commercial turret kits use.
 
+The model is an **object detector** (YOLOv8): it looks at a picture and draws a box
+around each black balloon. It is a different kind of AI from a chatbot (LLM), and it
+is trained on labeled pictures: a folder of images plus, for each one, a text file
+saying where the balloons are. That folder is the "dataset".
+
 Datasets and model files are big, so `datasets/` and `runs/` are kept out of git.
 
-## Step 1: Download labeled black-balloon photos (Open Images)
+## Step 1: Make the starter dataset (drawn black balloons)
 
-Google's **Open Images** dataset has thousands of real photos with boxes already
-drawn around balloons. This script downloads them, keeps only the **dark/black**
-ones, and saves them ready for training:
+`tools/make_synthetic_balloons.py` draws latex party balloons (teardrop shape, knot,
+string, shine) into room scenes and labels them automatically:
+
+- **Black** balloons (glossy, satin, matte) are labeled `black_balloon`.
+- White, gray, silver and colored balloons, and dark round objects (vases, lamps),
+  get **no** label, so the model learns that only black balloons count.
+- About a quarter of the images look like a dim room, and some have a hand on the
+  balloon.
+
+A first set is in `datasets/synthetic_black_balloons/`: 2,000 training and
+300 validation images (about 100 MB), with `data.yaml` ready for the trainer. (On a fresh
+clone from GitHub it isn't there yet: run `python tools/make_synthetic_balloons.py`.) Open
+`preview.jpg` in that folder and check that the green boxes are on black balloons only.
+
+![Sample of the synthetic dataset](images/synthetic-dataset-preview.jpg)
+
+That first set uses drawn rooms. It gets much better with **your** room behind the
+balloons:
 
 ```
 cd ~/Desktop/laser-turret && source .venv/bin/activate
-python tools/download_balloons.py
+python tools/capture_dataset.py --out datasets/backgrounds    # 50-100 photos, NO balloon in view
+python tools/make_synthetic_balloons.py                       # makes the dataset again
 ```
 
-- Quick start uses the smaller validation + test sets. For many more photos add
-  `--train` (downloads a ~1.2 GB label file first).
-- It also keeps some red/blue/colored balloon photos with **no** label, so the
-  model learns those are not targets.
-- Open `datasets/openimages_black_balloons/preview.jpg` and check that the green boxes
-  are on black balloons. If gray or navy balloons sneak in, rerun with `--dark-v 70`;
-  if too few are found, try `--dark-v 110`.
+Take the background photos with the lights on and with only a lamp on, from the spot
+where the turret's camera will sit. Options: `--train 5000` for more images,
+`--dim 0.4` for more dim-room images.
 
-Licenses: boxes CC BY 4.0, photos CC BY 2.0. Fine for a personal project.
+`datasets/` is not in git, so on another computer just run the script again.
 
-**Why not iStock / Getty / stock sites?** They're licensed and watermarked, iStock's
-pages ask not to be used for AI, and the photos have no boxes, so each would need
-labeling by hand. They're also mostly studio shots, not what your webcam sees.
-Unsplash and Pexels are free but also unlabeled. Open Images is free and labeled.
+Drawn balloons are a starting point. A model trained only on them can miss real
+balloons, which is why Step 2 matters most.
+
+**Why not photos from iStock / Getty / stock sites?** They're licensed and watermarked,
+iStock's pages ask not to be used for AI, and the photos have no boxes, so each would
+need labeling by hand. They're also mostly studio shots, not what your webcam sees.
 
 ## Step 2: Capture your own photos (most important)
 
@@ -51,7 +70,7 @@ Your own photos need boxes drawn on them. The easiest tool is **Roboflow** (free
 the browser):
 
 1. Make a free account at roboflow.com and create an Object Detection project.
-   Name the class `black_balloon`, exactly the same as the downloaded set.
+   Name the class `black_balloon`, exactly the same as the drawn set.
 2. Upload `datasets/my_captures/`.
 3. Draw a box around the balloon in each photo. Use its auto-label assist to speed
    this up. Photos with no balloon: mark as "null" (no boxes).
@@ -67,4 +86,5 @@ Mac's built-in GPU (`device=mps`) or free Google Colab.
 
 Coming next session: `vision/yolo_detector.py` and a switch in `vision/config.py`.
 The standard pretrained YOLOv8 model will also take over **person detection**,
-which is far more reliable than the current face/body detectors.
+which is far more reliable than the current face/body detectors (they sometimes
+mistake the balloon itself for a person).

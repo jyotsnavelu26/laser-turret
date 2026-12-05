@@ -12,16 +12,19 @@ def _ell(n):
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
 
 
-def target_mask(hsv, vmax, exclude_boxes):
+def target_mask(hsv, limits, exclude_boxes):
     """Return (mask for display, list of candidate contours).
+
+    limits = (dark_max, gloss_max, core_max) from lighting.limits().
 
     1. keep pixels that are truly dark OR colorless gray (shiny black)
     2. split blobs that touch (balloon against a gray shirt): shrink the mask
        so thin links vanish, then grow each piece back inside the mask
     3. fill glare holes inside each piece separately, so neighbours never merge
     """
+    dark_max, gloss_max, _ = limits
     v, sat = hsv[:, :, 2], hsv[:, :, 1]
-    raw = (v <= vmax) | ((sat <= cfg.NEUTRAL_S_MAX) & (v <= cfg.GLOSS_V_MAX))
+    raw = (v <= dark_max) | ((sat <= cfg.NEUTRAL_S_MAX) & (v <= gloss_max))
     mask = np.where(raw, 255, 0).astype(np.uint8)
     for (x, y, w, h) in exclude_boxes:
         mask[max(0, y):y + h, max(0, x):x + w] = 0
@@ -48,11 +51,12 @@ def target_mask(hsv, vmax, exclude_boxes):
     return filled, contours
 
 
-def find_target(hsv, vmax, exclude_boxes, last_pos):
+def find_target(hsv, limits, exclude_boxes, last_pos):
     """Return (target dict or None, mask)."""
     h, w = hsv.shape[:2]
     max_area = cfg.MAX_AREA_FRAC * h * w
-    mask, contours = target_mask(hsv, vmax, exclude_boxes)
+    mask, contours = target_mask(hsv, limits, exclude_boxes)
+    core_max = limits[2]
     best, best_score = None, 0.0
     for c in contours:
         area = cv2.contourArea(c)
@@ -79,7 +83,7 @@ def find_target(hsv, vmax, exclude_boxes, last_pos):
         blob = np.zeros((h, w), np.uint8)
         cv2.drawContours(blob, [c], -1, 255, cv2.FILLED)
         dark10 = float(np.percentile(hsv[:, :, 2][blob > 0], 10))
-        if dark10 > cfg.CORE_DARK_V:
+        if dark10 > core_max:
             continue
 
         score = area * circ * solidity
