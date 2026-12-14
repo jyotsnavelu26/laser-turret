@@ -11,16 +11,16 @@ issue -> branch -> code -> test -> safety check -> PR -> review -> merge
    git checkout -b vision/blinds-detection
    ```
    Prefixes: `vision/`, `firmware/`, `hardware/`, `dataset/`, `docs/`.
-3. Write the code. Checklists for each step are in `prompts/`:
-   - `start-task.md` - plan before coding
-   - `test.md` - run and read the tests
-   - `safety-check.md` - check the diff against the laser rules
-   - `handoff.md` - update notes and open the PR
+3. Write the code. Claude Code slash commands for each step are in `claude/commands/`:
+   - `/start-task` - plan before coding
+   - `/test` - run and read the tests
+   - `/safety-check` - check the diff against the laser rules
+   - `/handoff` - update notes and open the PR
 4. Open a PR (`gh pr create`). Fill in the template.
 5. The other person reviews. CI runs the tests. Anything touching a safety rule needs both of us.
 6. Merge, delete the branch, `git pull`.
 
-At the end of a session, update "Where we left off" in `AGENTS.md`.
+At the end of a session, update `claude/PROGRESS.md` (or run `/handoff`).
 
 ## Who owns what
 | Area | Owner | Files |
