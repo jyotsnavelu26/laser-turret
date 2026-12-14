@@ -23,6 +23,7 @@ damage an eye faster than you can blink.
 - The laser starts **disarmed**. Press `a` only when the area is clear, and
   press `q` to quit; quitting always turns the laser off.
 - The firmware turns the laser off if the computer stops talking for 0.5 s, when the head
-  is aimed more than 20° down, and after 10 s of firing.
+  is aimed more than 20° down, and after 10 s of firing in total
+  (only a full 5 s off resets the count).
 - Keep the countdown (`COUNTDOWN_S`) at 3 seconds or more, so there's time to react.
 - Unplug the wall supply when you're done.
