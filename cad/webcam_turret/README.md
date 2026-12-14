@@ -26,3 +26,15 @@ SolidWorks: File > Open, set the file type to STEP (*.step; *.stp).
 
 To change a size: edit the number at the top of `webcam_turret_cad.py`, then run
 `python webcam_turret_cad.py && python check.py` (needs `pip install cadquery trimesh`).
+
+Movement and fit check (Dec 12, 2026): `python3 verify_motion.py` (about 45 s).
+- Tilt -95..+95 deg in 5 deg steps: nothing touches. Closest gaps are the fixed side
+  gaps between the head and the yoke arms (1.5 mm right, 2.0 mm to the tilt servo);
+  the head clears the yoke beam by 6.2 mm at its lowest.
+- Pan -90..+90 deg in 10 deg steps (at tilt -90, 0, +90): nothing touches. The yoke
+  disc rides 1.8 mm above the base; the key switch (key in) is 7 mm away.
+- Load: the tilting parts weigh about 276 g with the webcam (201 g); worst holding
+  torque 0.29-0.36 kg-cm, 15-19% of the MG90S's 1.9 kg-cm at 5 V. The pan servo
+  carries about 354 g with no gravity torque (vertical axis).
+- Laser beam: clear of the turret down to 25 deg below level at every pan angle;
+  the firmware stops it below 20 deg down.
