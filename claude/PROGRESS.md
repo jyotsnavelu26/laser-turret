@@ -6,8 +6,8 @@ Phase: hardware build (`docs/07-hardware-build.md`).
 Claude setup done on `claude-agent`: `claude/` folder, CLAUDE.md, this file, slash commands.
 
 ## Next
-- Commit, push, open PR; teammate reviews.
-- After merge: teammate adds notes from her Claude app conversation here.
+- Teammate checks out `claude-agent`, adds notes from her Claude app conversation here.
+- Then open PR into main; review and merge.
 
 ## Notes
 - AGENTS.md moved to claude/ (teammate also uses Claude CLI, so fine).
