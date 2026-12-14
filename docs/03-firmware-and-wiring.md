@@ -55,6 +55,7 @@ pan,tilt,laser      e.g.  95,110,0
 The firmware sends the servos 500-2400 µs pulses (their full 180°), starts with the laser
 **off**, turns it off if no command arrives for 0.5 s, blocks it when tilted more than
 20° down (it would hit the turret's base or the table), and cuts it after 10 s on (then 5 s rest).
+Short breaks don't restart the 10 s; only 5 s with the laser off does.
 
 ## Run with the Arduino
 

@@ -24,7 +24,8 @@
 //   - laser off if no command arrives for 0.5 s
 //   - laser off when tilted more than 20 degrees down (it would hit the
 //     turret's own base or the table)
-//   - laser forced off after 10 s on, then kept off for 5 s (the laser is
+//   - laser forced off after 10 s on in total, then kept off for 5 s. Short
+//     breaks don't restart the 10 s; only a full 5 s off does (the laser is
 //     rated 60 s on / 5 s off, and a balloon should pop in a few seconds)
 // Never aim a laser at eyes. Everyone in the room wears OD4+ 650 nm goggles.
 
@@ -47,7 +48,7 @@ const int NO_FIRE_BELOW = 70;      // tilt below this = aimed more than 20 degre
 
 // If no valid command arrives within this time, the laser shuts off.
 const unsigned long TIMEOUT_MS = 500;
-// Longest continuous firing, and the forced rest after it.
+// Most firing time allowed between full rests, and how long a full rest is.
 const unsigned long MAX_ON_MS = 10000;
 const unsigned long COOLDOWN_MS = 5000;
 
@@ -59,7 +60,8 @@ uint8_t len = 0;
 unsigned long lastCmd = 0;
 bool laserOn = false;
 unsigned long laserOnSince = 0;
-unsigned long cooldownUntil = 0;
+unsigned long laserOffSince = 0;
+unsigned long firedMs = 0;         // firing time since the last full rest (finished bursts)
 int tiltNow = 90;
 
 // Angle 0..180 (in the direction convention above) -> servo pulse
@@ -70,11 +72,21 @@ void moveServo(Servo &s, int angle, bool reversed, int trim) {
   s.writeMicroseconds(map(a, 0, 180, SERVO_MIN_US, SERVO_MAX_US));
 }
 
+// Firing time since the last full rest, counting the burst going on now.
+unsigned long firedSoFar(unsigned long now) {
+  return firedMs + (laserOn ? now - laserOnSince : 0);
+}
+
 void setLaser(bool want) {
   unsigned long now = millis();
-  if (want && (long)(now - cooldownUntil) < 0) want = false;   // still resting
+  if (want && !laserOn && now - laserOffSince >= COOLDOWN_MS) firedMs = 0;   // fully rested
+  if (want && firedSoFar(now) >= MAX_ON_MS) want = false;      // needs a full rest first
   if (want && tiltNow < NO_FIRE_BELOW) want = false;           // aimed into the turret/table
   if (want && !laserOn) laserOnSince = now;
+  if (!want && laserOn) {
+    firedMs = firedSoFar(now);
+    laserOffSince = now;
+  }
   laserOn = want;
   digitalWrite(LASER_PIN, laserOn ? HIGH : LOW);
 }
@@ -126,9 +138,8 @@ void loop() {
   if (millis() - lastCmd > TIMEOUT_MS) {
     setLaser(false);
   }
-  // Failsafe: no more than MAX_ON_MS of continuous firing
-  if (laserOn && millis() - laserOnSince > MAX_ON_MS) {
-    cooldownUntil = millis() + COOLDOWN_MS;
+  // Failsafe: no more than MAX_ON_MS of firing without a full rest
+  if (laserOn && firedSoFar(millis()) >= MAX_ON_MS) {
     setLaser(false);
   }
 }

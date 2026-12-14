@@ -19,3 +19,7 @@ jobs:
           pip install opencv-python-headless==4.11.0.86
       - name: Run tests
         run: python tests/test_detection.py
+      - name: Run firmware safety tests
+        run: |
+          c++ -std=c++17 -Itests/arduino_stub tests/test_firmware.cpp -o /tmp/test_firmware
+          /tmp/test_firmware
