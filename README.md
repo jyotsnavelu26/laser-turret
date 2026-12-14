@@ -18,9 +18,9 @@ blocks the laser whenever it detects a person.
 ## Get the code
 
 ```
-git clone https://github.com/jyotsnavelu26/laser-turret.git ~/Desktop/laser-turret
-cd ~/Desktop/laser-turret
-python3 -m venv .venv
+git clone https://github.com/jyotsnavelu26/laser-turret.git ~/Developer/laser-turret
+cd ~/Developer/laser-turret
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -30,7 +30,7 @@ Full setup (Homebrew, camera permission, VS Code): [docs/01-setup.md](docs/01-se
 ## Quick start
 
 ```
-cd ~/Desktop/laser-turret
+cd ~/Developer/laser-turret
 source .venv/bin/activate
 python turret_vision.py --no-serial
 ```

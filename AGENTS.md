@@ -17,10 +17,11 @@ near the balloon, and keeps the laser (250 mW, Class 3B) off whenever it sees a 
 
 ## Commands
 ```
-python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+python3.11 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 python tests/test_detection.py        # must say ALL PASSED before committing
 python turret_vision.py --no-serial   # dry run
 ```
+If `.venv` isn't active, use `.venv/bin/python` instead of `python`.
 
 ## Rules
 - Settings go in `vision/config.py`, not hard-coded.
@@ -35,8 +36,8 @@ Both of us have to approve any change to these:
 - No firing while a person is in view, a hand is too close, it's too dark, it's searching,
   or it's aimed below `FIRE_TILT_MIN`.
 - Firmware: laser off after 0.5 s with no serial, when aimed more than 20° down, and after 10 s of firing.
-- Files involved: `vision/tracker.py`, `vision/people.py`, `vision/lighting.py`,
-  `vision/config.py`, `firmware/`.
+- Files involved: `vision/tracker.py`, `vision/app.py`, `vision/people.py`,
+  `vision/lighting.py`, `vision/config.py`, `firmware/`.
 - Person detection is a backup, not a guarantee. See `docs/04-safety.md`.
 
 ## Where we left off

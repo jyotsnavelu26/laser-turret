@@ -7,7 +7,7 @@ No Arduino needed yet.
 ## Run it (dry run)
 
 ```
-cd ~/Desktop/laser-turret && source .venv/bin/activate
+cd ~/Developer/laser-turret && source .venv/bin/activate
 python turret_vision.py --no-serial
 ```
 
