@@ -17,7 +17,7 @@ If it shows `/opt/miniconda3/...`: `deactivate; conda deactivate; source .venv/b
 If the folder was moved, delete `.venv` and recreate it (see Setup).
 
 **`cd: no such file or directory: ~/laser-turret`**
-The project is at `~/Desktop/laser-turret`.
+The project is at `~/Developer/laser-turret`.
 
 **`OpenCV: not authorized to capture video`**
 Turn on camera access for Terminal (or VS Code) in System Settings → Privacy & Security →

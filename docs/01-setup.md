@@ -17,17 +17,19 @@ brew --version
 Then:
 
 ```
-brew install python git
+brew install python@3.11 git
 ```
 
 ## Project environment
 
-The project lives in `~/Desktop/laser-turret`.
+The project lives in `~/Developer/laser-turret`.
+Keep it out of Desktop and Documents if those sync to iCloud: iCloud can swap git's files for
+cloud-only copies, which breaks the repo.
 
 ```
-cd ~/Desktop/laser-turret
+cd ~/Developer/laser-turret
 conda deactivate                 # only if your prompt shows (base)
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python -c "import cv2, numpy, serial; print('all good')"
@@ -44,7 +46,7 @@ Notes:
 ## Every time you work on the project
 
 ```
-cd ~/Desktop/laser-turret && source .venv/bin/activate
+cd ~/Developer/laser-turret && source .venv/bin/activate
 ```
 
 `which python` should end in `laser-turret/.venv/bin/python`.

@@ -33,7 +33,7 @@ That first set uses drawn rooms. It gets much better with **your** room behind t
 balloons:
 
 ```
-cd ~/Desktop/laser-turret && source .venv/bin/activate
+cd ~/Developer/laser-turret && source .venv/bin/activate
 python tools/capture_dataset.py --out datasets/backgrounds    # 50-100 photos, NO balloon in view
 python tools/make_synthetic_balloons.py                       # makes the dataset again
 ```
