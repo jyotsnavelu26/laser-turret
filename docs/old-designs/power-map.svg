@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="1240" height="900" fill="#ffffff"/>
+  <text x="30" y="38" font-size="22" font-weight="bold" fill="#222">Power map: stepper turret with Nano 33 BLE Sense Rev2</text>
+  <text x="30" y="60" fill="#555">Three supplies: 12 V from the wall (motors + laser), USB from the Mac (Nano), 3.3 V made by the Nano (small logic parts). One shared ground.</text>
+
+  <!-- ============ off-board: top ============ -->
+  <!-- wall adapter -->
+  <rect x="30" y="90" width="150" height="70" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <text x="105" y="120" text-anchor="middle" font-weight="bold" fill="#222">Wall adapter</text>
+  <text x="105" y="140" text-anchor="middle" fill="#555">12 V, 3 A</text>
+  <rect x="215" y="100" width="110" height="50" rx="6" fill="#f4f4f4" stroke="#555" stroke-width="2"/>
+  <text x="270" y="122" text-anchor="middle" fill="#222">DC jack</text>
+  <text x="270" y="139" text-anchor="middle" fill="#555">adapter</text>
+  <line x1="180" y1="125" x2="215" y2="125" stroke="#555" stroke-width="4"/>
+
+  <!-- motors -->
+  <rect x="520" y="90" width="130" height="80" rx="8" fill="#eef1f4" stroke="#555" stroke-width="2"/>
+  <text x="585" y="125" text-anchor="middle" font-weight="bold" fill="#222">Pan motor</text>
+  <text x="585" y="145" text-anchor="middle" fill="#555">NEMA 17</text>
+  <rect x="720" y="90" width="130" height="80" rx="8" fill="#eef1f4" stroke="#555" stroke-width="2"/>
+  <text x="785" y="125" text-anchor="middle" font-weight="bold" fill="#222">Tilt motor</text>
+  <text x="785" y="145" text-anchor="middle" fill="#555">NEMA 17</text>
+
+  <!-- laser chain -->
+  <rect x="935" y="90" width="120" height="60" rx="8" fill="#fff3e0" stroke="#c0392b" stroke-width="2"/>
+  <text x="995" y="117" text-anchor="middle" font-weight="bold" fill="#222">Key switch</text>
+  <text x="995" y="136" text-anchor="middle" fill="#555">in the 12 V line</text>
+  <rect x="935" y="195" width="120" height="80" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="995" y="222" text-anchor="middle" font-weight="bold" fill="#222">Switch board</text>
+  <text x="995" y="240" text-anchor="middle" fill="#555">(MOSFET, 3.3 V</text>
+  <text x="995" y="256" text-anchor="middle" fill="#555">signal OK)</text>
+  <rect x="1090" y="195" width="120" height="80" rx="8" fill="#ffecec" stroke="#a33" stroke-width="2"/>
+  <text x="1150" y="225" text-anchor="middle" font-weight="bold" fill="#222">Laser</text>
+  <text x="1150" y="244" text-anchor="middle" fill="#555">200 mW, 12 V</text>
+  <text x="1150" y="262" text-anchor="middle" fill="#555">2 wires</text>
+  <!-- switch board to laser -->
+  <line x1="1055" y1="222" x2="1090" y2="222" stroke="#d62828" stroke-width="3"/>
+  <text x="1060" y="216" font-size="11" fill="#d62828">OUT+</text>
+  <line x1="1055" y1="252" x2="1090" y2="252" stroke="#222" stroke-width="3"/>
+  <text x="1060" y="268" font-size="11" fill="#222">OUT−</text>
+  <!-- key switch to switch board -->
+  <line x1="995" y1="150" x2="995" y2="195" stroke="#d62828" stroke-width="3"/>
+  <text x="1003" y="178" font-size="11" fill="#d62828">DC+</text>
+
+  <!-- ============ breadboard ============ -->
+  <rect x="150" y="300" width="900" height="300" rx="10" fill="#f7f5ee" stroke="#bbb" stroke-width="2"/>
+  <text x="160" y="592" font-size="11" fill="#999">breadboard</text>
+  <!-- rails -->
+  <line x1="170" y1="318" x2="1030" y2="318" stroke="#d62828" stroke-width="5"/>
+  <text x="1036" y="322" font-size="11" font-weight="bold" fill="#d62828">12 V</text>
+  <line x1="170" y1="338" x2="1030" y2="338" stroke="#222" stroke-width="5"/>
+  <text x="1036" y="342" font-size="11" font-weight="bold" fill="#222">GND</text>
+  <line x1="170" y1="558" x2="1030" y2="558" stroke="#e67e22" stroke-width="5"/>
+  <text x="1036" y="562" font-size="11" font-weight="bold" fill="#b85c00">3.3 V</text>
+  <line x1="170" y1="578" x2="1030" y2="578" stroke="#222" stroke-width="5"/>
+  <text x="1036" y="582" font-size="11" font-weight="bold" fill="#222">GND</text>
+  <!-- middle gap -->
+  <line x1="170" y1="448" x2="1030" y2="448" stroke="#ddd" stroke-width="10"/>
+  <!-- join the two GND rails -->
+  <path d="M182,338 V550 A8,8 0 0 0 182,566 V578" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="182" cy="338" r="4" fill="#222"/><circle cx="182" cy="578" r="4" fill="#222"/>
+
+  <!-- adapter to rails -->
+  <polyline points="240,150 240,318" fill="none" stroke="#d62828" stroke-width="3"/>
+  <circle cx="240" cy="318" r="4" fill="#d62828"/>
+  <text x="246" y="200" font-size="11" fill="#d62828">+12 V</text>
+  <polyline points="300,150 300,338" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="300" cy="338" r="4" fill="#222"/>
+  <text x="306" y="200" font-size="11" fill="#222">−</text>
+
+  <!-- Nano -->
+  <rect x="210" y="390" width="230" height="118" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="325" y="432" text-anchor="middle" font-weight="bold" fill="#0d47a1">Nano 33 BLE</text>
+  <text x="325" y="450" text-anchor="middle" font-weight="bold" fill="#0d47a1">Sense Rev2</text>
+  <text x="325" y="470" text-anchor="middle" font-size="11" fill="#555">3.3 V logic, not 5 V tolerant</text>
+  <!-- Nano pins -->
+  <text x="225" y="404" font-size="11" font-weight="bold" fill="#b85c00">3V3</text>
+  <text x="270" y="404" font-size="11" font-weight="bold" fill="#222">GND</text>
+  <text x="225" y="502" font-size="11" fill="#222">D2 D3 D4 D5 D6 D7 D8</text>
+  <!-- Nano 3V3 to 3.3 rail -->
+  <polyline points="234,390 234,375 200,375 200,558" fill="none" stroke="#e67e22" stroke-width="3"/>
+  <circle cx="200" cy="558" r="4" fill="#e67e22"/>
+  <!-- Nano GND to GND rail -->
+  <polyline points="282,390 282,338" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="282" cy="338" r="4" fill="#222"/>
+
+  <!-- Mac USB -->
+  <rect x="20" y="640" width="150" height="60" rx="8" fill="#f1f1f1" stroke="#777" stroke-width="2"/>
+  <text x="95" y="666" text-anchor="middle" font-weight="bold" fill="#222">Mac</text>
+  <text x="95" y="684" text-anchor="middle" fill="#555">USB: power + data</text>
+  <polyline points="170,670 196,670 196,449 210,449" fill="none" stroke="#777" stroke-width="4"/>
+
+  <!-- A4988 pan -->
+  <rect x="520" y="395" width="130" height="110" rx="6" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+  <text x="585" y="440" text-anchor="middle" font-weight="bold" fill="#311b92">A4988</text>
+  <text x="585" y="458" text-anchor="middle" fill="#311b92">pan driver</text>
+  <text x="530" y="410" font-size="10" fill="#d62828">VMOT</text><text x="568" y="410" font-size="10" fill="#222">GND</text>
+  <text x="602" y="410" font-size="10" fill="#555">motor</text>
+  <text x="530" y="498" font-size="10" fill="#b85c00">VDD</text>
+  <text x="590" y="498" font-size="10" fill="#5e35b1">STEP DIR EN</text>
+  <!-- A4988 tilt -->
+  <rect x="720" y="395" width="130" height="110" rx="6" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+  <text x="785" y="440" text-anchor="middle" font-weight="bold" fill="#311b92">A4988</text>
+  <text x="785" y="458" text-anchor="middle" fill="#311b92">tilt driver</text>
+  <text x="730" y="410" font-size="10" fill="#d62828">VMOT</text><text x="768" y="410" font-size="10" fill="#222">GND</text>
+  <text x="802" y="410" font-size="10" fill="#555">motor</text>
+  <text x="730" y="498" font-size="10" fill="#b85c00">VDD</text>
+  <text x="790" y="498" font-size="10" fill="#5e35b1">STEP DIR EN</text>
+
+  <!-- driver 12 V + GND + caps -->
+  <g>
+    <line x1="540" y1="395" x2="540" y2="318" stroke="#d62828" stroke-width="3"/><circle cx="540" cy="318" r="4" fill="#d62828"/>
+    <line x1="578" y1="395" x2="578" y2="338" stroke="#222" stroke-width="3"/><circle cx="578" cy="338" r="4" fill="#222"/>
+    <rect x="547" y="355" width="24" height="16" rx="3" fill="#1e88e5" stroke="#0d47a1"/>
+    <text x="559" y="367" text-anchor="middle" font-size="9" fill="#fff">100µF</text>
+    <line x1="540" y1="363" x2="547" y2="363" stroke="#555" stroke-width="2"/><line x1="571" y1="363" x2="578" y2="363" stroke="#555" stroke-width="2"/>
+  </g>
+  <g>
+    <line x1="740" y1="395" x2="740" y2="318" stroke="#d62828" stroke-width="3"/><circle cx="740" cy="318" r="4" fill="#d62828"/>
+    <line x1="778" y1="395" x2="778" y2="338" stroke="#222" stroke-width="3"/><circle cx="778" cy="338" r="4" fill="#222"/>
+    <rect x="747" y="355" width="24" height="16" rx="3" fill="#1e88e5" stroke="#0d47a1"/>
+    <text x="759" y="367" text-anchor="middle" font-size="9" fill="#fff">100µF</text>
+    <line x1="740" y1="363" x2="747" y2="363" stroke="#555" stroke-width="2"/><line x1="771" y1="363" x2="778" y2="363" stroke="#555" stroke-width="2"/>
+  </g>
+  <!-- motor cables -->
+  <polyline points="620,395 620,280 585,280 585,170" fill="none" stroke="#777" stroke-width="5"/>
+  <polyline points="820,395 820,280 785,280 785,170" fill="none" stroke="#777" stroke-width="5"/>
+  <text x="626" y="300" font-size="10" fill="#555">4 wires</text>
+  <text x="826" y="300" font-size="10" fill="#555">4 wires</text>
+
+  <!-- driver logic power 3.3 V + GND -->
+  <line x1="540" y1="505" x2="540" y2="558" stroke="#e67e22" stroke-width="3"/><circle cx="540" cy="558" r="4" fill="#e67e22"/>
+  <line x1="740" y1="505" x2="740" y2="558" stroke="#e67e22" stroke-width="3"/><circle cx="740" cy="558" r="4" fill="#e67e22"/>
+
+  <!-- signal wires from Nano -->
+  <polyline points="440,470 470,470 470,520 610,520 610,505" fill="none" stroke="#5e35b1" stroke-width="2"/>
+  <text x="474" y="514" font-size="10" fill="#5e35b1">D2 STEP, D3 DIR</text>
+  <polyline points="440,482 480,482 480,535 810,535 810,505" fill="none" stroke="#5e35b1" stroke-width="2"/>
+  <text x="660" y="530" font-size="10" fill="#5e35b1">D4 STEP, D5 DIR</text>
+  <polyline points="440,494 460,494 460,545 860,545 860,480 850,480" fill="none" stroke="#5e35b1" stroke-width="2" stroke-dasharray="5,3"/>
+  <line x1="640" y1="545" x2="640" y2="505" stroke="#5e35b1" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="866" y="540" font-size="10" fill="#5e35b1">D8 EN (both)</text>
+
+  <!-- switch board power + signal -->
+  <polyline points="1055,120 1100,120 1100,60 260,60 260,90" fill="none" stroke="#d62828" stroke-width="0"/>
+  <polyline points="995,90 995,75 905,75 905,318" fill="none" stroke="#d62828" stroke-width="3"/>
+  <circle cx="905" cy="318" r="4" fill="#d62828"/>
+  <text x="899" y="210" text-anchor="end" font-size="11" fill="#d62828">12 V to key switch</text>
+  <polyline points="960,275 960,338" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="960" cy="338" r="4" fill="#222"/>
+  <text x="966" y="300" font-size="11" fill="#222">DC−</text>
+  <polyline points="1030,275 1030,290 1070,290 1070,630 470,630 470,506 440,506" fill="none" stroke="#2e7d32" stroke-width="3"/>
+  <text x="820" y="646" font-size="11" fill="#2e7d32">D7 → switch board signal (laser on/off)</text>
+  <!-- 10k pull-down -->
+  <rect x="490" y="619" width="44" height="22" rx="4" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
+  <text x="512" y="634" text-anchor="middle" font-size="11" fill="#222">10kΩ</text>
+  <line x1="512" y1="619" x2="512" y2="610" stroke="#8e44ad" stroke-width="2"/>
+  <line x1="512" y1="610" x2="512" y2="578" stroke="#222" stroke-width="2"/>
+  <circle cx="512" cy="578" r="4" fill="#222"/>
+
+  <!-- buzzer -->
+  <rect x="920" y="660" width="140" height="60" rx="8" fill="#fffde7" stroke="#f9a825" stroke-width="2"/>
+  <text x="990" y="687" text-anchor="middle" font-weight="bold" fill="#222">Buzzer module</text>
+  <text x="990" y="705" text-anchor="middle" fill="#555">VCC 3.3 V</text>
+  <path d="M940,660 V586 A8,8 0 0 0 940,570 V558" fill="none" stroke="#e67e22" stroke-width="3"/><circle cx="940" cy="558" r="4" fill="#e67e22"/>
+  <polyline points="970,660 970,578" fill="none" stroke="#222" stroke-width="3"/><circle cx="970" cy="578" r="4" fill="#222"/>
+  <polyline points="1040,660 1040,612 450,612 450,500 440,500" fill="none" stroke="#f9a825" stroke-width="2"/>
+  <text x="1046" y="650" font-size="10" fill="#b8860b">D6 I/O</text>
+
+  <!-- legend -->
+  <rect x="30" y="740" width="1180" height="140" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="48" y="764" font-weight="bold" fill="#222">Wire colors</text>
+  <line x1="48" y1="784" x2="78" y2="784" stroke="#d62828" stroke-width="5"/><text x="86" y="788" fill="#222">12 V: motors (VMOT) and laser, through key switch</text>
+  <line x1="48" y1="806" x2="78" y2="806" stroke="#e67e22" stroke-width="5"/><text x="86" y="810" fill="#222">3.3 V from the Nano: driver logic (VDD), buzzer</text>
+  <line x1="48" y1="828" x2="78" y2="828" stroke="#222" stroke-width="5"/><text x="86" y="832" fill="#222">ground: everything shares it; both GND rails joined</text>
+  <line x1="48" y1="850" x2="78" y2="850" stroke="#5e35b1" stroke-width="3"/><text x="86" y="854" fill="#222">signals from Nano (carry no power)</text>
+  <text x="520" y="764" font-weight="bold" fill="#c0392b">Rules</text>
+  <text x="520" y="786" fill="#222">1. 12 V rail on one side, 3.3 V rail on the other. If 12 V touches 3.3 V or a Nano pin, the Nano dies.</text>
+  <text x="520" y="808" fill="#222">2. Nano gets power only from the Mac's USB. Nothing goes into its VIN or 5V pins.</text>
+  <text x="520" y="830" fill="#222">3. One 100 µF capacitor at each driver's VMOT/GND (stripe to GND).</text>
+  <text x="520" y="852" fill="#222">4. Plug 12 V in last, unplug it first. Never plug a motor in while 12 V is on.</text>
+  <text x="520" y="874" fill="#777" font-size="12">Pin positions simplified: follow board labels. Each A4988: RESET↔SLEEP jumper, MS1–MS3 to 3.3 V.</text>
+</svg>

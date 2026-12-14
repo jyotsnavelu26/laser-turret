@@ -3,6 +3,7 @@ LASER TURRET (webcam version) - 3D print submission notes
 
 Units: millimetres (mm). Every file is already in its print orientation.
 Material: PLA, any colour. Layer height 0.2 mm unless noted. 3 walls / perimeters.
+Infill pattern: gyroid (grid or cubic also fine). 4 top and 4 bottom layers.
 No supports needed on any part.
 
 Part (file)                     Qty  Size X x Y x Z (mm)        Infill        Orientation
