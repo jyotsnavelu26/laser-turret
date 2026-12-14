@@ -7,6 +7,6 @@
 - [ ] On the real turret if firmware or hardware changed (what happened?)
 
 ## Safety
-- [ ] Went through `prompts/safety-check.md`
+- [ ] Ran `/safety-check` (`claude/commands/safety-check.md`)
 - [ ] Doesn't touch a safety rule
 - [ ] Touches a safety rule or file. Both of us must approve. What and why:

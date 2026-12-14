@@ -1,7 +1,7 @@
 ---
 description: Check changes against the laser safety rules
 ---
-Look at `git diff main...HEAD` plus uncommitted changes, against the safety rules in AGENTS.md and docs/04-safety.md.
+Look at `git diff main...HEAD` plus uncommitted changes, against the safety rules in claude/AGENTS.md and docs/04-safety.md.
 
 For each rule, say: kept, weakened, or not touched.
 - laser off with a person in view / hand too close / too dark / searching / aimed too low

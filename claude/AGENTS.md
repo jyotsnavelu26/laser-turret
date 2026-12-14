@@ -38,9 +38,3 @@ Both of us have to approve any change to these:
 - Files involved: `vision/tracker.py`, `vision/people.py`, `vision/lighting.py`,
   `vision/config.py`, `firmware/`.
 - Person detection is a backup, not a guarantee. See `docs/04-safety.md`.
-
-## Where we left off
-<!-- update at the end of every session -->
-- Phase: hardware build (`docs/07-hardware-build.md`)
-- Next:
-- Open questions:
